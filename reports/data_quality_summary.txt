@@ -1,0 +1,38 @@
+======================================================================
+DATA QUALITY & INGESTION SUMMARY - DAY 1
+======================================================================
+Date: 23-06-2026
+Project: Bluestock Mutual Fund Analytics Ingestion Pipeline
+
+1. INGESTION OVERVIEW
+----------------------------------------------------------------------
+* Total Core Datasets Ingested: 10 CSV files loaded successfully.
+* API Data Fetching: Completed successfully. Live NAV data for 6 key 
+  schemes fetched from mfapi.in and saved into 'data/raw/'.
+
+2. DATA EXPLORATION & STRUCTURAL AUDIT
+----------------------------------------------------------------------
+* Fund Master (01_fund_master.csv): Contains 40 records and 15 columns.
+  - Unique Asset Management Companies (AMCs): 10
+  - Core Categories Examined: Equity, Debt
+  - Sub-categories Examined: Large Cap, Small Cap, Gilt, Mid Cap, Short Duration, etc. (Total 12)
+* Schema Structural Note: 
+  - Column named 'risk_grade' is absent in '01_fund_master.csv'. 
+  - Instead, risk profile is tracked via the 'risk_category' column (e.g., Moderate, Very High). 
+  - 'risk_grade' is verified to be present in '07_scheme_performance.csv'.
+
+3. INTEGRITY & REFERENTIAL VALIDATION
+----------------------------------------------------------------------
+* AMFI Code Cross-Reference Check:
+  - Unique scheme codes in Fund Master: 40
+  - Unique scheme codes in NAV History: 40
+  - Status: SUCCESS. 100% of AMFI codes present in the Fund Master 
+    successfully map to the transactional NAV historical records. 
+    Zero orphaned or missing reference keys detected.
+
+4. CONCLUSION
+----------------------------------------------------------------------
+The baseline ingestion pipeline is stable, consistent, and has high 
+referential integrity. Data is clean and structurally validated for 
+the next stages of processing and analysis.
+======================================================================
