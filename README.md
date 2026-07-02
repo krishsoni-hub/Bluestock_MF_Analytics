@@ -1,28 +1,34 @@
-# Bluestock Mutual Fund Analytics Ingestion & Processing Pipeline
+# Bluestock Mutual Fund Capstone Analytics Pipeline
 
-A robust Data Engineering pipeline built during the Bluestock Fintech Internship. This project demonstrates end-to-end data ingestion, live API integration, data cleaning, star schema database design, and analytical SQL querying using Python, Pandas, and SQLite.
+An end-to-end Data Engineering and Quantitative Analytics pipeline modeling performance logs across 40 distinct mutual fund schemes (2022-2026).
 
 ---
 
-## 📂 Project Structure
+## 📂 Industry Standard Directory Structure
 
 ```text
-Bluestock Internship/
-│
-├── dashboard/              # BI dashboards and visualization files
+bluestock_mf_capstone/
 ├── data/
-│   ├── raw/                # Ingested 10 core CSVs & 6 live API CSVs
-│   └── processed/          # 10 clean, standardized CSV files
-├── notebooks/              # Jupyter Notebooks for exploration
-├── reports/                # Data Quality and analytical summaries
-│   └── data_quality_summary.txt
-├── sql/                    # Core database script files
-│
-├── data_ingestion.py       # Validates and inspects core datasets
-├── live_nav_fetch.py       # Fetches live NAV values from API loop
-├── data_cleaning.py        # Cleans, standardizes, and cross-validates data
-├── db_loader.py            # Star schema mapper & SQLite loader script
-├── schema.sql              # Database DDL schema layout code
-├── queries.sql             # 10 production analytical queries
-├── data_dictionary.md      # Comprehensive metadata and documentation
-└── requirements.txt        # Tracked python project dependencies
+│   ├── raw/                # Original downloaded dataset logs
+│   ├── processed/          # Cleaned, merged, and filled data layers
+│   └── db/                 # Embedded bluestock_mf.db (SQLite Instance)
+├── notebooks/
+│   ├── 01_data_ingestion.ipynb
+│   ├── 02_data_cleaning.ipynb
+│   ├── 03_eda_analysis.ipynb
+│   ├── 04_performance_analytics.ipynb
+│   └── 05_advanced_analytics.ipynb
+├── scripts/
+│   ├── etl_pipeline.py
+│   ├── live_nav_fetch.py
+│   ├── compute_metrics.py
+│   └── recommender.py     # Algorithmic fund recommender script
+├── sql/
+│   ├── schema.sql          # Cleaned database DDL schemas
+│   └── queries.sql         # Relational analytical queries
+├── dashboard/
+│   └── bluestock_mf.pbix   # 4-page interactive Power BI tracking matrix
+├── reports/
+│   ├── Final_Report.pdf    # Complete documentation export
+│   └── Presentation.pptx   # Core findings review deck
+└── README.md
